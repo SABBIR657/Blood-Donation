@@ -6,22 +6,22 @@ const UserSchema = new mongoose.Schema({
   password: { type: String, required: true },
   contactNumber: { type: String, required: true },
   address: {
+    division: { type: String, required: true },
     district: { type: String, required: true },
-    upazila: { type: String },
-    details: { type: String }
+    upazila:  { type: String, required: true },
   },
   bloodGroup: {
     type: String,
     enum: ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"],
-    required: true
+    required: true,
   },
-  role: { type: String, enum: ["donor", "admin","superadmin"], default: "donor" },
-  isVerified: { type: Boolean, default: false },
-  isAvailable: { type: Boolean, default: true },
+  role:          { type: String, enum: ["donor", "admin", "superadmin"], default: "donor" },
+  isVerified:    { type: Boolean, default: false },
+  isAvailable:   { type: Boolean, default: true },
   donationCount: { type: Number, default: 0 },
   lastDonationDate: { type: Date, default: null },
-  availableFrom: { type: Date, default: null },
-  profilePhoto: { type: String, default: "" },
+  availableFrom:    { type: Date, default: null },
+  profilePhoto:     { type: String, default: "" },
 }, { timestamps: true });
 
 module.exports = mongoose.model("User", UserSchema);

@@ -1,6 +1,8 @@
+/* eslint-disable no-labels */
 import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import api from "../api/axios";
+import { DIVISIONS } from "../constants";
 
 const DISTRICTS = [
   "Dhaka",
@@ -391,12 +393,18 @@ function LogDonationTab({ onLogged }) {
 /* ── UPDATE INFO TAB ── */
 function UpdateInfoTab({ profile, setProfile }) {
   const [contact, setContact] = useState(profile.contactNumber || "");
-  const [district, setDistrict] = useState(profile.address?.district || "");
-  const [upazila, setUpazila] = useState(profile.address?.upazila || "");
+  // const [district, setDistrict] = useState(profile.address?.district || "");
+  // const [upazila, setUpazila] = useState(profile.address?.upazila || "");
   const [isAvailable, setIsAvailable] = useState(profile.isAvailable);
   const [msg, setMsg] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+const [division, setDivision] = useState(profile.address?.division || "");
+const [district, setDistrict] = useState(profile.address?.district || "");
+const [upazila,  setUpazila]  = useState(profile.address?.upazila  || "");
+
+
 
   const submit = async (e) => {
     e.preventDefault();
@@ -407,7 +415,7 @@ function UpdateInfoTab({ profile, setProfile }) {
       const { data } = await api.put("/donors/update", {
         contactNumber: contact,
         isAvailable,
-        address: { district, upazila, details: profile.address?.details },
+        address: { division,district, upazila, details: profile.address?.details },
       });
       setProfile(data);
       setMsg("✅ Profile updated successfully!");
@@ -438,26 +446,36 @@ function UpdateInfoTab({ profile, setProfile }) {
             </div>
             <div className="form-row">
               <div className="form-group">
-                <label className="form-label">District</label>
+                <label className="form-label">Division</label>
                 <select
                   className="form-select"
-                  value={district}
-                  onChange={(e) => setDistrict(e.target.value)}
+                  value={division}
+                  onChange={(e) => setDivision(e.target.value)}
                 >
-                  {DISTRICTS.map((d) => (
+                  {DIVISIONS.map((d) => (
                     <option key={d} value={d}>
                       {d}
                     </option>
                   ))}
                 </select>
               </div>
-              <div className="form-group">
-                <label className="form-label">Upazila</label>
-                <input
-                  className="form-input"
-                  value={upazila}
-                  onChange={(e) => setUpazila(e.target.value)}
-                />
+              <div className="form-row">
+                <div className="form-group">
+                  <label className="form-label">District</label>
+                  <input
+                    className="form-input"
+                    value={district}
+                    onChange={(e) => setDistrict(e.target.value)}
+                  />
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Upazila</label>
+                  <input
+                    className="form-input"
+                    value={upazila}
+                    onChange={(e) => setUpazila(e.target.value)}
+                  />
+                </div>
               </div>
             </div>
             <div className="form-group">

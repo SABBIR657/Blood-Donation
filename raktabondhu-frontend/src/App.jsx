@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import Navbar from "./component/Navbar";
 import Footer from "./component/Footer";
+import SuperAdminWidget from "./component/SuperAdminWidget";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -32,6 +33,7 @@ export default function App() {
     <AuthProvider>
       <Navbar page={page} setPage={setPage} />
       <PageRouter page={page} setPage={setPage} />
+      <SuperAdminWidget setPage={setPage} />
       <Footer />
     </AuthProvider>
   );

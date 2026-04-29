@@ -56,11 +56,19 @@ exports.getStats = async (req, res) => {
     const available = await User.countDocuments({ role: "donor", isAvailable: true });
     const verified  = await User.countDocuments({ role: "donor", isVerified: true });
     const admins    = await User.countDocuments({ role: "admin" });
+
     const byBloodGroup = await User.aggregate([
       { $match: { role: "donor" } },
       { $group: { _id: "$bloodGroup", count: { $sum: 1 } } },
     ]);
-    res.json({ total, available, verified, admins, byBloodGroup });
+
+    const byDivision = await User.aggregate([
+      { $match: { role: "donor", isAvailable: true } },
+      { $group: { _id: "$address.division", count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+    ]);
+
+    res.json({ total, available, verified, admins, byBloodGroup, byDivision });
   } catch (err) {
     res.status(500).json({ msg: "Server error" });
   }

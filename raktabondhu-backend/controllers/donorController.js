@@ -3,10 +3,13 @@ const Donation = require("../models/Donation");
 
 exports.getAllDonors = async (req, res) => {
   try {
-    const { bloodGroup, district } = req.query;
+    const { bloodGroup, division, district, upazila } = req.query;
     const filter = { role: "donor", isAvailable: true };
     if (bloodGroup) filter.bloodGroup = bloodGroup;
-    if (district) filter["address.district"] = new RegExp(district, "i");
+    if (division)   filter["address.division"] = new RegExp(division, "i");
+    if (district)   filter["address.district"] = new RegExp(district, "i");
+    if (upazila)    filter["address.upazila"]  = new RegExp(upazila,  "i");
+
     const donors = await User.find(filter)
       .select("-password")
       .sort({ lastDonationDate: -1 });

@@ -1,25 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import api from "../api/axios";
-
-const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
-const DISTRICTS = [
-  "Dhaka",
-  "Chittagong",
-  "Rajshahi",
-  "Khulna",
-  "Sylhet",
-  "Barisal",
-  "Rangpur",
-  "Mymensingh",
-  "Comilla",
-  "Narayanganj",
-  "Gazipur",
-  "Tangail",
-  "Bogura",
-  "Jessore",
-  "Dinajpur",
-];
+import { BLOOD_GROUPS, DIVISIONS } from "../constants";
 
 export default function Register({ setPage }) {
   const { login } = useAuth();
@@ -30,6 +12,7 @@ export default function Register({ setPage }) {
     confirmPassword: "",
     contactNumber: "",
     bloodGroup: "",
+    division: "",
     district: "",
     upazila: "",
   });
@@ -52,7 +35,11 @@ export default function Register({ setPage }) {
         password: form.password,
         contactNumber: form.contactNumber,
         bloodGroup: form.bloodGroup,
-        address: { district: form.district, upazila: form.upazila },
+        address: {
+          division: form.division,
+          district: form.district,
+          upazila: form.upazila,
+        },
       });
       login(data.user, data.token);
       setPage("dashboard");
@@ -120,33 +107,66 @@ export default function Register({ setPage }) {
               onChange={set("contactNumber")}
             />
           </div>
-          <div className="form-row">
+
+          {/* ── ADDRESS ── */}
+          <div
+            style={{
+              background: "var(--cream)",
+              borderRadius: 8,
+              padding: "1rem",
+              marginBottom: "1.25rem",
+            }}
+          >
+            <div
+              style={{
+                fontSize: 13,
+                fontWeight: 600,
+                color: "var(--ink-mid)",
+                marginBottom: "0.75rem",
+              }}
+            >
+              📍 Your Address
+            </div>
             <div className="form-group">
-              <label className="form-label">District</label>
+              <label className="form-label">Division</label>
               <select
                 className="form-select"
                 required
-                value={form.district}
-                onChange={set("district")}
+                value={form.division}
+                onChange={set("division")}
               >
-                <option value="">Select district</option>
-                {DISTRICTS.map((d) => (
+                <option value="">Select Division</option>
+                {DIVISIONS.map((d) => (
                   <option key={d} value={d}>
                     {d}
                   </option>
                 ))}
               </select>
             </div>
-            <div className="form-group">
-              <label className="form-label">Upazila (optional)</label>
-              <input
-                className="form-input"
-                placeholder="Mirpur"
-                value={form.upazila}
-                onChange={set("upazila")}
-              />
+            <div className="form-row">
+              <div className="form-group">
+                <label className="form-label">District</label>
+                <input
+                  className="form-input"
+                  placeholder="e.g. Comilla"
+                  required
+                  value={form.district}
+                  onChange={set("district")}
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Upazila</label>
+                <input
+                  className="form-input"
+                  placeholder="e.g. Daudkandi"
+                  required
+                  value={form.upazila}
+                  onChange={set("upazila")}
+                />
+              </div>
             </div>
           </div>
+
           <div className="form-row">
             <div className="form-group">
               <label className="form-label">Password</label>
