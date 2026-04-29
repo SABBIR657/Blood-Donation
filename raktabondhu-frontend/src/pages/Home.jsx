@@ -59,7 +59,7 @@ export default function Home({ setPage }) {
         <div className="hero-drop">🩸</div>
         <h1>
           Save a life with a<br />
-          <em>drop of kindness</em>
+          <em>Drop of kindness</em>
         </h1>
         <p>
           Find blood donors across Bangladesh instantly. Every donation matters.
